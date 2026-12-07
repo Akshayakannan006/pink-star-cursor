@@ -1,0 +1,48 @@
+/* Hide default system cursor on desktop pointer devices */
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Custom SVG cursor container */
+.pink-star-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size, 38px);
+  height: var(--cursor-size, 38px);
+  pointer-events: none;
+  z-index: 999999;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top left;
+  transform: translate3d(-100px, -100px, 0);
+  transition: transform 0.06s ease-out, filter 0.15s ease;
+  will-change: transform;
+}
+
+/* Hover state over interactive elements */
+.pink-star-cursor.is-hovering {
+  filter: drop-shadow(0 0 8px rgba(255, 130, 185, 0.85));
+}
+
+/* Active click animation */
+.pink-star-cursor.is-clicking {
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0)
+    scale(0.86) rotate(-8deg) !important;
+}
+
+/* Disable custom cursor on touch screens / mobile devices */
+@media (pointer: coarse) {
+  .pink-star-cursor {
+    display: none !important;
+  }
+}
